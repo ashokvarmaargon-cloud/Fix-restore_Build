@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
+    <script>
+      // Unity 6000.7.0f1 runs a frame inside the browser's touch event through a JSPI "suspending" call, which
+      // throws "SuspendError: trying to suspend without WebAssembly.promising" on every tap in browsers with JSPI
+      // (Chrome on Android). Hiding JSPI makes Unity use its built-in fallback (the same one Safari and Firefox use).
+      delete WebAssembly.promising;
+      delete WebAssembly.Suspending;
+    </script>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | Repair Lab</title>
@@ -61,12 +68,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Fix&Restore_Build.loader.js";
+      var loaderUrl = buildUrl + "/Test.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Fix&Restore_Build.data.unityweb",
-        frameworkUrl: buildUrl + "/Fix&Restore_Build.framework.js.unityweb",
-        codeUrl: buildUrl + "/Fix&Restore_Build.wasm.unityweb",
+        dataUrl: buildUrl + "/Test.data.unityweb",
+        frameworkUrl: buildUrl + "/Test.framework.js.unityweb",
+        codeUrl: buildUrl + "/Test.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -99,6 +106,9 @@
         meta.name = 'viewport';
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
+        // Phones report a pixel ratio of ~2.6-3, so the game would draw 7-9 pixels per CSS pixel. Capped at 2 it draws
+        // about half as many pixels (3D and UI); desktop browsers are not touched.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       }
 
 

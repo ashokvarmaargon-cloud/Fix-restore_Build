@@ -1,9 +1,9 @@
 const cacheName = "DefaultCompany-Repair Lab-0.1";
 const contentToCache = [
-    "Build/Fix&Restore_Build.loader.js",
-    "Build/Fix&Restore_Build.framework.js.unityweb",
-    "Build/Fix&Restore_Build.data.unityweb",
-    "Build/Fix&Restore_Build.wasm.unityweb",
+    "Build/Test.loader.js",
+    "Build/Test.framework.js.unityweb",
+    "Build/Test.data.unityweb",
+    "Build/Test.wasm.unityweb",
     "TemplateData/style.css"
 
 ];
